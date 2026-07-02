@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum TipoAcesso {
+  ADMIN
+  USUARIO
+}
+
+model Usuario {
+  id         Int         @id @default(autoincrement())
+  nome       String
+  email      String      @unique
+  tipoAcesso  TipoAcesso  @default(USUARIO)
+  cursos     Curso[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+}
+
+model Categoria {
+  id         Int      @id @default(autoincrement())
+  nome       String   @unique
+  descricao  String
+  cursos     Curso[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Curso {
+  id           Int       @id @default(autoincrement())
+  titulo       String
+  descricao    String
+  cargaHoraria Int
+  categoriaId  Int
+  categoria    Categoria @relation(fields: [categoriaId], references: [id], onDelete: Cascade)
+  usuarios     Usuario[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
